@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+
+@theme {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 20px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-border: var(--glass-border-premium);
+  --color-emerald-accent: var(--emerald-accent);
+  --color-text-main: var(--text-main);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Premium Design System: Glassmorphism & Cards */
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --glass-blur: 12px;
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --accent-emerald: #598C71;
+  --accent-blue: #3b82f6;
+  --text-primary: #1e293b;
+
+  /* Ultra-Premium Glassmorphism Design System */
+  --emerald-gradient: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border-premium: rgba(255, 255, 255, 0.8);
+  --emerald-accent: #598C71;
+  --text-main: #064e3b;
+  --shadow-premium: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+
+  /* Soft warm canvas */
+  --background: oklch(0.97 0.005 95);
+  --foreground: oklch(0.25 0.02 160);
+
+  /* Cards: pure but warm white */
+  --surface: oklch(1 0 0);
+  --surface-muted: oklch(0.95 0.008 95);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.02 160);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.02 160);
+
+  /* HANMAC Brand Green (#598C71) — updated as requested */
+  --primary: #598C71;
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-soft: #e9efeb;
+
+  /* Sidebar / dark muted slate-green panel */
+  --secondary: oklch(0.42 0.02 200);
+  --secondary-foreground: oklch(0.97 0.005 95);
+
+  --muted: oklch(0.94 0.005 95);
+  --muted-foreground: oklch(0.5 0.015 200);
+
+  /* Warm coral accent (sparingly used) */
+  --accent: oklch(0.78 0.1 35);
+  --accent-foreground: oklch(0.25 0.02 160);
+
+  --destructive: oklch(0.65 0.18 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.9 0.005 95);
+  --input: oklch(0.96 0.005 95);
+  --ring: #598C71;
+
+  /* Gradients & shadows — very soft */
+  --gradient-bg: linear-gradient(
+    180deg,
+    oklch(0.97 0.005 95),
+    oklch(0.95 0.008 95)
+  );
+  --gradient-primary: linear-gradient(
+    135deg,
+    oklch(0.72 0.07 165),
+    oklch(0.78 0.06 175)
+  );
+  --gradient-card-accent: linear-gradient(
+    135deg,
+    oklch(0.78 0.07 165),
+    oklch(0.7 0.06 170)
+  );
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.02 200 / 0.04),
+    0 8px 24px -12px oklch(0.2 0.02 200 / 0.08);
+  --shadow-card: 0 2px 4px oklch(0.2 0.02 200 / 0.04),
+    0 16px 40px -20px oklch(0.2 0.02 200 / 0.12);
+  --shadow-pop: 0 4px 12px oklch(0.2 0.02 200 / 0.06),
+    0 24px 60px -24px oklch(0.2 0.02 200 / 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    min-height: 100vh;
+  }
+
+  body {
+    background: var(--gradient-bg);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family:
+      "Inter",
+      "Pretendard",
+      "Malgun Gothic",
+      ui-sans-serif,
+      system-ui,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Soft card — replaces glass-panel */
+  .soft-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .soft-card-inset {
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Highlighted accent card (sage) */
+  .accent-card {
+    background: var(--gradient-card-accent);
+    color: var(--color-primary-foreground);
+    border: 1px solid transparent;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  .toggle-chip {
+    padding: 0.55rem 0.95rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-muted-foreground);
+    font-size: 1.4rem;
+    font-weight: 500;
+    transition: all 180ms ease;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .toggle-chip:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-foreground);
+    border-color: oklch(0.85 0.02 165);
+  }
+
+  .toggle-chip[data-active="true"] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Primary action — calm sage */
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border-radius: 0.75rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+    transition: all 180ms ease;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-primary:hover {
+    background: oklch(0.68 0.08 165);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.85rem;
+  }
+
+  .section-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0.4rem;
+    background: var(--color-surface-muted);
+    color: var(--color-foreground);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .field-input {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    padding: 0.65rem 0.9rem;
+    font-size: 1.1rem;
+    color: var(--color-foreground);
+    transition: all 180ms ease;
+  }
+
+  .field-input::placeholder {
+    color: var(--color-muted-foreground);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px oklch(0.72 0.07 165 / 0.15);
+  }
+
+  /* Ultra-Premium Glassmorphism Components */
+  .glass-card-premium {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border-premium);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-premium);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card-premium:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-title-premium {
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    line-height: 1.1;
+  }
+
+  .card-desc-premium {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    opacity: 0.85;
+  }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted-foreground);
+  }
+}
